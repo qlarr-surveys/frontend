@@ -42,22 +42,34 @@ export class LoginIssuer {
     await manager
       .getRepository(UserEntity)
       .update({ id: user.id }, { lastLogin: nowUtcString() });
-    return loggedInResponse(user, issued.token, refreshId);
+    return loggedInResponse(
+      user,
+      issued.token,
+      issued.refreshTokenExpiry,
+      refreshId,
+    );
   }
 
   /**
    * The refresh flow, after AccessService has handled the session's row: a new
    * access token, with `refreshId` when the token was just rotated, or no
    * refresh token at all for a grace-window refresh (so a late response can't
-   * overwrite a newer token the client already holds).
+   * overwrite a newer token the client already holds). `session` is the row
+   * whose hard cap is reported: rotation keeps it, so it is the same either way.
    */
   async reissue(
     manager: EntityManager,
     user: UserEntity,
+    session: RefreshTokenEntity,
     refreshId?: string,
   ): Promise<LoggedInUserResponse> {
     await this.deleteDeadSessions(manager, user.id);
-    return loggedInResponse(user, this.generateAccessToken(user).token, refreshId);
+    return loggedInResponse(
+      user,
+      this.generateAccessToken(user).token,
+      session.expiration,
+      refreshId,
+    );
   }
 
   private generateAccessToken(user: UserEntity) {

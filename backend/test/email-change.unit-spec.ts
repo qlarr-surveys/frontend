@@ -23,23 +23,24 @@ describe('UsersService.confirmNewEmail', () => {
     };
     const refreshTokens = { deleteByUser: jest.fn().mockResolvedValue(undefined) };
     const issuer = { issue: jest.fn().mockResolvedValue({ accessToken: 'a' }) };
+    const email = { sendEmail: jest.fn().mockResolvedValue(undefined) };
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const service = new UsersService(
       db as any,
       users as any,
       emailChanges as any,
       refreshTokens as any,
-      {} as any, // email
+      email as any,
       {} as any, // tokens
       issuer as any,
       {} as any, // config
     );
     /* eslint-enable @typescript-eslint/no-explicit-any */
-    return { service, users, emailChanges, issuer };
+    return { service, users, emailChanges, issuer, email };
   };
 
   it('happy path: saves the new email, consumes the pending change, logs in', async () => {
-    const { service, users, emailChanges, issuer } = makeService(
+    const { service, users, emailChanges, issuer, email } = makeService(
       jest.fn().mockResolvedValue({ id: 'u1', email: NEW }),
     );
 
@@ -50,6 +51,11 @@ describe('UsersService.confirmNewEmail', () => {
     );
     expect(emailChanges.deleteByUser).toHaveBeenCalledWith('u1');
     expect(issuer.issue).toHaveBeenCalledTimes(1);
+    expect(email.sendEmail).toHaveBeenCalledWith(
+      OLD,
+      expect.any(String),
+      expect.stringContaining(NEW),
+    );
   });
 
   it('does not consume the pending change when the save fails', async () => {

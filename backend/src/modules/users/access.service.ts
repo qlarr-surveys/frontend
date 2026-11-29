@@ -84,7 +84,7 @@ export class AccessService {
       if (!user) throw invalid();
       const nextId = randomUUID();
       if (await this.refreshTokens.rotate(current.id, nextId)) {
-        return this.issuer.reissue(this.db.manager, user, nextId);
+        return this.issuer.reissue(this.db.manager, user, current, nextId);
       }
       // A concurrent refresh of the same token rotated it first — fall
       // through and serve this one from the grace window.
@@ -99,7 +99,7 @@ export class AccessService {
     if (!this.isLive(rotated)) throw invalid();
     const user = await this.users.findById(rotated.userId);
     if (!user) throw invalid();
-    return this.issuer.reissue(this.db.manager, user);
+    return this.issuer.reissue(this.db.manager, user, rotated);
   }
 
   /** Within the session's hard cap and idle timeout. */

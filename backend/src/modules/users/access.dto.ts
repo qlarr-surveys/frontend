@@ -32,6 +32,8 @@ export interface LoggedInUserResponse {
   accessToken: string;
   /** Absent on a grace-window refresh: the client keeps the token it holds. */
   refreshToken?: string;
+  /** Hard-cap expiry of this session, ISO 8601 UTC. */
+  refreshExpiresAt: string;
   email: string;
   roles: string[]; // lowercase API form (the wire contract)
 }

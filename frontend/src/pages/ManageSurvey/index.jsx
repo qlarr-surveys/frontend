@@ -117,8 +117,11 @@ function ManageSurvey({ landingPage }) {
     return availablePages(user);
   }, [user]);
 
-  const content = (
+  return (
     <>
+      {/* A sibling, not a wrapper: wrapping only on the design tabs would change
+          the root element type and remount the whole page on every tab switch. */}
+      {shouldShowDesign() && <DesignTourProvider />}
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         {!isHistoryPage && (
           <WorkspaceTabs
@@ -151,12 +154,6 @@ function ManageSurvey({ landingPage }) {
       </Box>
     </>
   );
-
-  if (shouldShowDesign()) {
-    return <DesignTourProvider>{content}</DesignTourProvider>;
-  }
-
-  return content;
 }
 export default React.memo(ManageSurvey);
 

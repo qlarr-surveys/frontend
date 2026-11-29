@@ -59,7 +59,7 @@ function isSurveyEmpty(designState) {
   return !regularGroup?.children || regularGroup.children.length === 0;
 }
 
-export default function DesignTourProvider({ children }) {
+export default function DesignTourProvider() {
   const { t } = useTranslation(NAMESPACES.DESIGN_CORE);
   const designState = useSelector((state) => state.designState);
 
@@ -116,5 +116,5 @@ export default function DesignTourProvider({ children }) {
     },
   });
 
-  return <>{children}</>;
+  return null;
 }

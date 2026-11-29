@@ -207,7 +207,7 @@ export class UsersService {
     // The email itself changes only after PIN confirmation (confirmNewEmail);
     // here we just start the flow.
     if (emailChanged) {
-      await this.startEmailChange(principal.userId, user.email, newEmail!);
+      await this.startEmailChange(principal.userId, newEmail!);
     }
     if (passwordChanged) {
       await this.invalidateRefreshToken(principal);
@@ -218,13 +218,12 @@ export class UsersService {
 
   private async startEmailChange(
     userId: string,
-    oldEmail: string,
     newEmail: string,
   ): Promise<void> {
     const pin = randomPin();
     await this.emailChanges.save({ userId, newEmail, pin });
     await this.email.sendEmail(
-      oldEmail,
+      newEmail,
       'Email change request',
       `your pin is: ${pin}`,
     );
@@ -261,6 +260,13 @@ export class UsersService {
       throw new WrongEmailChangePinException();
     }
 
+    // Tell the old address before switching, so a hijacked session can't move
+    // the account silently. A failed send aborts the change (retryable).
+    await this.email.sendEmail(
+      user.email,
+      'Your email was changed',
+      `The email on your account was changed to ${pending.newEmail}. If you did not do this, contact support.`,
+    );
     user.email = pending.newEmail;
     await this.users.save(user);
     await this.emailChanges.deleteByUser(principal.userId);
