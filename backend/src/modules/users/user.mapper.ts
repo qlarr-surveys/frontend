@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { wallClockToInstant } from '../../common/datetime';
 import { LoggedInUserResponse } from './access.dto';
 import { UserDTO } from './user.dto';
 import { UserEntity } from './user.entity';
@@ -16,10 +17,14 @@ export function userToDto(e: UserEntity): UserDTO {
   };
 }
 
-/** ≈ UserMapper.mapToUserResponse — the logged-in payload (id + lowercase roles). */
+/**
+ * ≈ UserMapper.mapToUserResponse — the logged-in payload (id + lowercase roles).
+ * `refreshExpiration` is the session row's `expiration` (UTC wall clock).
+ */
 export function loggedInResponse(
   e: UserEntity,
   accessToken: string,
+  refreshExpiration: string,
   refreshTokenId?: string,
 ): LoggedInUserResponse {
   return {
@@ -28,6 +33,7 @@ export function loggedInResponse(
     lastName: e.lastName,
     accessToken,
     ...(refreshTokenId && { refreshToken: refreshTokenId }),
+    refreshExpiresAt: new Date(wallClockToInstant(refreshExpiration)).toISOString(),
     email: e.email,
     roles: rolesFromDb(e.roles),
   };
