@@ -260,6 +260,13 @@ export class UsersService {
       throw new WrongEmailChangePinException();
     }
 
+    // Tell the old address before switching, so a hijacked session can't move
+    // the account silently. A failed send aborts the change (retryable).
+    await this.email.sendEmail(
+      user.email,
+      'Your email was changed',
+      `The email on your account was changed to ${pending.newEmail}. If you did not do this, contact support.`,
+    );
     user.email = pending.newEmail;
     await this.users.save(user);
     await this.emailChanges.deleteByUser(principal.userId);
