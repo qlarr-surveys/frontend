@@ -441,7 +441,7 @@ export default function ProfileView() {
       <VerifyView
         t={t}
         open={verifyEmailOpen}
-        email={user?.email}
+        email={watchedEmail}
         resend={onSubmit}
         onClose={handleCloseModal}
       />
