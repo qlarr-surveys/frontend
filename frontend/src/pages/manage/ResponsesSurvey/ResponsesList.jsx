@@ -68,9 +68,9 @@ const statusOf = (response) =>
         : "incomplete";
 
 const STATUS_LABELS = {
-  preview: ["responses.status_preview", "Preview"],
-  complete: ["responses.status_complete", "Complete"],
-  incomplete: ["responses.status_incomplete", "Incomplete"],
+  preview: ["responses.test_response", "Test (preview) response"],
+  complete: ["responses.complete_response", "Complete Response"],
+  incomplete: ["responses.incomplete_response", "Incomplete Response"],
   disqualified: ["responses.disqualified", "Disqualified"],
 };
 
@@ -444,19 +444,24 @@ function ResponsesList({ refreshKey, onTotalChange }) {
   }, [responseId, allResponse]);
 
   useEffect(() => {
-    if (activeTab === 1 && responseId && !eventsData) {
-      setLoadingEvents(true);
-      surveyService
-        .getResponseWithEvents(responseId)
-        .then((data) => {
-          setEventsData(data);
-          setLoadingEvents(false);
-        })
-        .catch((err) => {
-          console.error(err);
-          setLoadingEvents(false);
-        });
-    }
+    if (activeTab !== 1 || !responseId || eventsData) return;
+    let cancelled = false;
+    setLoadingEvents(true);
+    surveyService
+      .getResponseWithEvents(responseId)
+      .then((data) => {
+        if (cancelled) return;
+        setEventsData(data);
+        setLoadingEvents(false);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error(err);
+        setLoadingEvents(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [activeTab, responseId]);
 
   useEffect(() => {
@@ -673,7 +678,10 @@ function ResponsesList({ refreshKey, onTotalChange }) {
           <button
             type="button"
             className={styles.resetFilter}
-            onClick={() => setSurveyor(null)}
+            onClick={() => {
+              goToPage(1);
+              setSurveyor(null);
+            }}
           >
             {t("responses.reset_surveyor_filter")}
           </button>
@@ -719,7 +727,11 @@ function ResponsesList({ refreshKey, onTotalChange }) {
                       >
                         <span className={styles.rowTop}>
                           <span className={styles.rowIndex}>#{r.index}</span>
-                          <span className={styles.chip}>{statusLabel(r)}</span>
+                          <span
+                            className={`${styles.status} ${styles[`status_${statusOf(r)}`]}`}
+                          >
+                            {statusLabel(r)}
+                          </span>
                         </span>
                         <span className={styles.rowDate}>
                           <span dir="ltr">{formatDate(r.startDate)}</span>
@@ -800,7 +812,7 @@ function ResponsesList({ refreshKey, onTotalChange }) {
             </span>
           </label>
           <div className={styles.pagerNav}>
-            <span className={styles.pagerRange} aria-live="polite">
+            <span aria-live="polite">
               {t("responses.label_displayed_rows", {
                 from: rangeFrom,
                 to: rangeTo,

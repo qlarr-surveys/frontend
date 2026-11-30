@@ -333,21 +333,6 @@
   color: #1b2150;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 9px;
-  border: 1px solid #cfd5e8;
-  border-radius: 11px;
-  background: #fff;
-  font:
-    400 12.5px Rubik,
-    sans-serif;
-  color: #1b2150;
-  white-space: nowrap;
-}
-
 .rowDate {
   display: block;
   margin-top: 3px;
@@ -572,12 +557,8 @@
   color: #1b2150;
 }
 
+/* Status is plain coloured text, not a chip, so it doesn't read as a button. */
 .status {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 14px;
   font:
     500 14px Rubik,
     sans-serif;
@@ -585,23 +566,19 @@
 }
 
 .status_preview {
-  background: #f1f2f6;
-  color: #3c447a;
+  color: #637381;
 }
 
 .status_complete {
-  background: #e8f6ee;
-  color: #14653a;
+  color: #36b37e;
 }
 
 .status_incomplete {
-  background: #fdf3e3;
-  color: #8a4a00;
+  color: #ffab00;
 }
 
 .status_disqualified {
-  background: #fdecec;
-  color: #8a231c;
+  color: #f0a12f;
 }
 
 .headSpacer {
