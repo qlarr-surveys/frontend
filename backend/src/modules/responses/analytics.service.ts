@@ -5,6 +5,7 @@ import { EngineService } from '../../engine/engine.service';
 import { ResponseField } from '../../engine/engine.types';
 import { DbContext } from '../../database/db-context';
 import { DesignService } from '../design/design.service';
+import { buildCodeIndex } from './code-index';
 import {
   AnalyticsDto,
   AnalyticsOption,
@@ -74,11 +75,13 @@ export class AnalyticsService {
     maxResponses = DEFAULT_MAX_RESPONSES,
   ): Promise<AnalyticsDto> {
     const ctx = await this.buildContext(surveyId, maxResponses);
+    const codeIndex = buildCodeIndex(ctx.componentIndexList);
     const questions = ctx.componentIndexList
       .map((c) => c.code)
       .filter((code) => this.engine.isQuestionCode(code))
       .map((code) => this.buildAnalyticsQuestion(code, ctx))
-      .filter((q): q is AnalyticsQuestion => q != null);
+      .filter((q): q is AnalyticsQuestion => q != null)
+      .map((q) => ({ ...q, displayCode: codeIndex[q.id] }));
 
     const [counts] = await this.db.manager.query(
       `SELECT COUNT(CASE WHEN submit_date IS NOT NULL THEN 1 END) AS "completedCount",

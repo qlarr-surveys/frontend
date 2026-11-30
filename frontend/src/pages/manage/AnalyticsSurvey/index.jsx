@@ -1,6 +1,5 @@
 import React, { startTransition, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "~/hooks/useNamespaceLoader";
 import { useService } from "~/hooks/use-service";
@@ -32,7 +31,6 @@ function AnalyticsSurvey() {
   const [error, setError] = useState(null);
   const visibleQuestions = useProgressiveList(data?.questions ?? [], 5);
   // The editor's numbering ("Q1"), when the design is loaded (survey admins).
-  const codeIndex = useSelector((state) => state.designState?.index);
 
   useEffect(() => {
     setLoading(true);
@@ -113,7 +111,7 @@ function AnalyticsSurvey() {
 
         {/* Question cards — rendered progressively */}
         {visibleQuestions.map((question) => {
-          const code = codeIndex?.[question.id];
+          const code = question.displayCode;
           const titleId = `analytics-q-${question.id}`;
           return (
             <section

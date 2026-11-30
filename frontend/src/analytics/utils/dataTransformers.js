@@ -17,7 +17,7 @@ const buildLabelMap = (options) =>
 const extractCodes = (options) => (options ?? []).map((o) => o.code);
 
 // Largest-remainder rounding: ensures percentages sum to exactly 100
-const largestRemainderRound = (items, getCount, total) => {
+export const largestRemainderRound = (items, getCount, total) => {
   if (total === 0 || items.length === 0) return items.map(() => 0);
   const rawPcts = items.map((item) => (getCount(item) / total) * 100);
   const floored = rawPcts.map(Math.floor);

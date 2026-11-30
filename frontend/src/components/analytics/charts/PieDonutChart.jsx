@@ -4,6 +4,7 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import useIsFirstRender from '~/hooks/useIsFirstRender';
 import { useTranslation } from 'react-i18next';
 import { NAMESPACES } from '~/hooks/useNamespaceLoader';
+import { largestRemainderRound } from '~/analytics/utils/dataTransformers';
 import ChartTooltip, {
   titleStyle,
   detailStyle,
@@ -39,10 +40,11 @@ function PieTooltip(props) {
 function PieDonutChart({ data, showLegend = true, outerRadius = 88 }) {
   const isFirstRender = useIsFirstRender();
   const size = outerRadius * 2 + 8;
+  // Shares are of the slices drawn, not of the callers' percentage (often of
+  // completed responses), so the legend and tooltip match the ring.
   const total = data.reduce((sum, entry) => sum + (entry.value || 0), 0);
-  const share = (entry) =>
-    entry.percentage ??
-    (total > 0 ? Math.round((entry.value / total) * 100) : 0);
+  const shares = largestRemainderRound(data, (entry) => entry.value || 0, total);
+  const slices = data.map((entry, i) => ({ ...entry, percentage: shares[i] }));
   // The gap parts two slices; a lone full ring would show it as a seam.
   const sliceGap = data.filter((entry) => entry.value > 0).length > 1 ? 2 : 0;
 
@@ -61,7 +63,7 @@ function PieDonutChart({ data, showLegend = true, outerRadius = 88 }) {
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={data}
+              data={slices}
               cx="50%"
               cy="50%"
               labelLine={false}
@@ -75,7 +77,7 @@ function PieDonutChart({ data, showLegend = true, outerRadius = 88 }) {
               animationBegin={0}
               animationDuration={800}
             >
-              {data.map((entry, index) => (
+              {slices.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.fill} />
               ))}
             </Pie>
@@ -97,7 +99,7 @@ function PieDonutChart({ data, showLegend = true, outerRadius = 88 }) {
             minWidth: 0,
           }}
         >
-          {data.map((entry, index) => (
+          {slices.map((entry, index) => (
             <Box
               component="li"
               key={index}
@@ -122,7 +124,7 @@ function PieDonutChart({ data, showLegend = true, outerRadius = 88 }) {
               />
               <span dir="auto">{entry.name}</span>
               <Box component="span" sx={{ color: '#5b6189' }}>
-                · {share(entry)}%
+                · {entry.percentage}%
               </Box>
             </Box>
           ))}
