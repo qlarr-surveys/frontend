@@ -148,7 +148,7 @@ export const transformSCQData = (question) => {
     count: item.count,
     fill: getChartColor(i),
   }));
-  const chartData = applyRoundedPercentages(rawItems, metrics.completed);
+  const chartData = applyRoundedPercentages(rawItems, metrics.answered);
   const topChoice = computeTopChoice(chartData);
 
   return {
@@ -206,7 +206,7 @@ export const transformNPSData = (question) => {
     { name: 'Passives', value: nps.passives, count: nps.passives, fill: NPS_COLORS.passive },
     { name: 'Promoters', value: nps.promoters, count: nps.promoters, fill: NPS_COLORS.promoter },
   ];
-  const categoryData = applyRoundedPercentages(rawCategoryData, metrics.completed);
+  const categoryData = applyRoundedPercentages(rawCategoryData, metrics.answered);
 
   const distribution = nps.distribution || Array(11).fill(0);
 
@@ -477,7 +477,7 @@ export const transformImageSCQData = (question) => {
       fill: getChartColor(i),
     };
   }).sort((a, b) => b.value - a.value);
-  const pieData = applyRoundedPercentages(rawItems, metrics.completed);
+  const pieData = applyRoundedPercentages(rawItems, metrics.answered);
   const topChoice = computeTopChoice(pieData);
 
   return {
@@ -542,7 +542,7 @@ export const transformIconSCQData = (question) => {
       fill: getChartColor(i),
     };
   });
-  const chartData = applyRoundedPercentages(rawItems, metrics.completed);
+  const chartData = applyRoundedPercentages(rawItems, metrics.answered);
   const topChoice = computeTopChoice(chartData);
 
   return {
@@ -634,7 +634,7 @@ const transformPresenceData = (question, presentLabel, absentLabel, presentKey, 
     { name: presentLabel, value: presentCount, count: presentCount },
     { name: absentLabel, value: absentCount, count: absentCount },
   ];
-  const chartData = applyRoundedPercentages(rawItems, metrics.completed);
+  const chartData = applyRoundedPercentages(rawItems, metrics.answered);
 
   return {
     completionRate: metrics.completed > 0 ? Math.round((presentCount / metrics.completed) * 100) : 0,
@@ -666,7 +666,7 @@ export const transformBarcodeData = (question) => {
     count: item.count,
     fill: getChartColor(i),
   }));
-  const barData = applyRoundedPercentages(rawItems, metrics.completed);
+  const barData = applyRoundedPercentages(rawItems, metrics.answered);
 
   return {
     frequencyData: frequency,

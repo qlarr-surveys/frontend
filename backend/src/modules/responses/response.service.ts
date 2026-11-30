@@ -20,6 +20,7 @@ import {
 } from "../calculations/calculation-values";
 import { CalculationsRepository } from "../calculations/calculations.repository";
 import { DesignService } from "../design/design.service";
+import { buildCodeIndex } from "./code-index";
 import { ResponseDetailRow, ResponseRepository } from "./response.repository";
 import {
   ExportOptions,
@@ -564,12 +565,6 @@ export class ResponseService {
 }
 
 /**
- * Component code → display index (≈ KMP `ValidationJsonOutput.buildCodeIndex`):
- * groups number as `P1, P2, …`, questions as `Q1, Q2, …`, and answers inherit
- * their question's index (the leading question code is swapped for its number).
- * The first entry (the Survey root) is skipped.
- */
-/**
  * The component a timeline event refers to (≈ `ResponseEvent.componentCode`):
  * value-timing events point at their `code`, navigation events at their `to`
  * target; everything else has none.
@@ -703,28 +698,6 @@ export function valueDataTypes(
     if (String(f.columnName) === "VALUE") byCode[f.componentCode] = f.dataType;
   }
   return byCode;
-}
-
-function buildCodeIndex(
-  componentIndexList: ComponentIndex[],
-): Record<string, string> {
-  const index: Record<string, string> = {};
-  let groupIndex = 0;
-  let questionIndex = 0;
-  let currentQuestion = "";
-  for (const { code } of componentIndexList.slice(1)) {
-    if (code.startsWith("G")) {
-      groupIndex += 1;
-      index[code] = `P${groupIndex}`;
-    } else if (code.startsWith("Q") && !code.includes("A")) {
-      currentQuestion = code;
-      questionIndex += 1;
-      index[code] = `Q${questionIndex}`;
-    } else {
-      index[code] = code.replace(currentQuestion, index[currentQuestion]);
-    }
-  }
-  return index;
 }
 
 /**

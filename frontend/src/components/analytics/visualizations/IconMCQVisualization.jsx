@@ -47,7 +47,7 @@ export default function IconMCQVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={2} />
+        <StatsRow stats={stats} />
 
         <ImageGallery images={galleryImages} columns={3} showLabels={true} showStats={true} />
 

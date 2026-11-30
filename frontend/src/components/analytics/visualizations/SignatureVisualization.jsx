@@ -17,7 +17,7 @@ export default function SignatureVisualization({ question }) {
 
   return (
     <ChartContainer>
-      <StatsRow stats={stats} columns={3} />
+      <StatsRow stats={stats} />
     </ChartContainer>
   );
 }

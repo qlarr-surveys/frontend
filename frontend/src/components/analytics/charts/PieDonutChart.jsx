@@ -39,10 +39,6 @@ function PieTooltip(props) {
 function PieDonutChart({ data, showLegend = true, outerRadius = 88 }) {
   const isFirstRender = useIsFirstRender();
   const size = outerRadius * 2 + 8;
-  const total = data.reduce((sum, entry) => sum + (entry.value || 0), 0);
-  const share = (entry) =>
-    entry.percentage ??
-    (total > 0 ? Math.round((entry.value / total) * 100) : 0);
   // The gap parts two slices; a lone full ring would show it as a seam.
   const sliceGap = data.filter((entry) => entry.value > 0).length > 1 ? 2 : 0;
 
@@ -122,7 +118,7 @@ function PieDonutChart({ data, showLegend = true, outerRadius = 88 }) {
               />
               <span dir="auto">{entry.name}</span>
               <Box component="span" sx={{ color: '#5b6189' }}>
-                · {share(entry)}%
+                · {entry.percentage}%
               </Box>
             </Box>
           ))}

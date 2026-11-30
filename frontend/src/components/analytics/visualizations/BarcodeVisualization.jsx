@@ -20,7 +20,7 @@ export default function BarcodeVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={2} />
+        <StatsRow stats={stats} />
         {data.barData.length > 0 && (
           <>
             <Typography variant="subtitle2" sx={{ fontWeight: 500, color: 'text.primary' }}>

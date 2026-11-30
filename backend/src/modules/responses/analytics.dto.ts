@@ -64,6 +64,8 @@ export interface PresenceCount {
 
 export interface AnalyticsQuestion {
   id: string;
+  /** Display number, e.g. `Q3`. */
+  displayCode?: string;
   type: string;
   title: string;
   answeredCount: number;

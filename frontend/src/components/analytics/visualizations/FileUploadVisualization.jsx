@@ -18,7 +18,7 @@ export default function FileUploadVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={1} />
+        <StatsRow stats={stats} />
         <FrequencyTable data={data.extensionData} valueLabel={t('analytics.col_extension')} countLabel={t('analytics.col_count')} />
       </Box>
     </ChartContainer>
