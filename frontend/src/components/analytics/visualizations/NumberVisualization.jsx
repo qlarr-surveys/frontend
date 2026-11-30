@@ -60,7 +60,7 @@ export default function NumberVisualization({ question }) {
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {/* Stats Row */}
-        <StatsRow stats={stats} columns={4} />
+        <StatsRow stats={stats} />
 
         {/* Outlier Summary */}
         {hasOutliers && (

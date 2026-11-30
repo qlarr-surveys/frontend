@@ -35,7 +35,7 @@ export default function ParagraphVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={3} />
+        <StatsRow stats={stats} />
         {data.responses.length === 0 ? (
           <Box sx={EMPTY_STATE_SX}>
             <Typography variant="body1">{t('analytics.no_responses_available')}</Typography>

@@ -45,7 +45,7 @@ export default function MCQVisualization({ question }) {
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {/* Stats Row */}
-        <StatsRow stats={stats} columns={2} />
+        <StatsRow stats={stats} />
 
         {/* Chart */}
         <Box>

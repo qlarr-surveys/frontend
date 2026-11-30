@@ -21,7 +21,7 @@ export default function TextVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={3} />
+        <StatsRow stats={stats} />
         <FrequencyTable
           data={data.frequencyData}
           valueLabel={t('analytics.col_response')}

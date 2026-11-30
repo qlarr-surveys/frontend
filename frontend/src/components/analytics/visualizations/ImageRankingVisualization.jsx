@@ -33,7 +33,7 @@ export default function ImageRankingVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={3} />
+        <StatsRow stats={stats} />
         <RankedImageGallery images={data.rankedImages} showAverageRank={true} />
         <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
           {t('analytics.ranking_note')}
