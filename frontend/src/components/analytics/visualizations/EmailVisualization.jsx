@@ -44,7 +44,7 @@ export default function EmailVisualization({ question }) {
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {/* Stats Row */}
-        <StatsRow stats={stats} columns={4} />
+        <StatsRow stats={stats} />
 
         {/* Charts Side by Side */}
         <Grid container spacing={3}>
@@ -54,7 +54,6 @@ export default function EmailVisualization({ question }) {
             </Typography>
             <PieDonutChart
               data={data.domainData.slice(0, 6).map((d) => ({ ...d, value: d.count }))}
-              height={280}
             />
           </Grid>
           <Grid item xs={12} md={6}>

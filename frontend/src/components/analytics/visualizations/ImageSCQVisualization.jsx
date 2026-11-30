@@ -47,7 +47,7 @@ export default function ImageSCQVisualization({ question }) {
       actions={<ChartTabs tabs={tabs} activeTab={viewType} onChange={setViewType} />}
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={2} />
+        <StatsRow stats={stats} />
 
         {viewType === 'gallery' && (
           <ImageGallery images={galleryImages} columns={3} showLabels={true} showStats={true} />
@@ -55,7 +55,7 @@ export default function ImageSCQVisualization({ question }) {
 
         {viewType === 'donut' && (
           <>
-            <PieDonutChart data={data.pieData} height={350} showLegend={false} />
+            <PieDonutChart data={data.pieData} showLegend={false} />
             <CategoryLegend items={data.pieData} />
           </>
         )}

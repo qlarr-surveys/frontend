@@ -20,7 +20,7 @@ export default function MediaCaptureVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={3} />
+        <StatsRow stats={stats} />
         <Box sx={{ display: 'flex', justifyContent: 'center', py: 3 }}>
           <CompletionCard
             rate={data.completionRate}

@@ -31,10 +31,10 @@ export default function AutocompleteVisualization({ question }) {
       actions={<ChartTabs tabs={tabs} activeTab={chartType} onChange={setChartType} />}
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={2} />
-        <Box sx={{ minHeight: 300 }}>
+        <StatsRow stats={stats} />
+        <Box>
           {chartType === 'bar' && <HorizontalBarChart data={data.barData} height={300} />}
-          {chartType === 'pie' && <PieDonutChart data={data.pieData} height={350} />}
+          {chartType === 'pie' && <PieDonutChart data={data.pieData} />}
         </Box>
       </Box>
     </ChartContainer>

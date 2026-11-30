@@ -44,7 +44,7 @@ export default function NPSVisualization({ question }) {
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={4} />
+        <StatsRow stats={stats} />
         <NPSChart
           score={data.score}
           categoryData={data.categoryData}

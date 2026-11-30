@@ -20,7 +20,7 @@ export default function MatrixVisualization({ question, transformer, useIcons = 
   return (
     <ChartContainer>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <StatsRow stats={stats} columns={3} />
+        <StatsRow stats={stats} />
         <HeatmapChart
           data={data.heatmapData}
           rows={data.rows}
