@@ -48,7 +48,7 @@ function McqAnswer(props) {
 
   return relevance ? (
     <FormControlLabel
-      data-code={props.Answer.code}s
+      data-code={props.Answer.code}
       sx={{ alignItems: "flex-start" }}
       control={
         <Checkbox
