@@ -27,7 +27,6 @@ const heatStyle = (alpha) => {
 export default function CrosstabTable({ result, options, caption, corner }) {
   const { t } = useTranslation(NAMESPACES.MANAGE);
   const { columns, rows, weighting } = result;
-  const showCount = options.counts;
   const showPct = options.pct;
   const showSig = options.significance;
 
@@ -74,10 +73,10 @@ export default function CrosstabTable({ result, options, caption, corner }) {
                   <td key={col.code} style={heat(cell.count)}>
                     {/* "7 · 33% AC" reads left to right in either language. */}
                     <bdi dir="ltr">
-                      {showCount && cell.count}
+                      {cell.count}
                       {showPct && (
                         <span className={styles.pct}>
-                          {showCount && ' · '}
+                          {' · '}
                           {Math.round(cell.pct * 100)}%
                         </span>
                       )}

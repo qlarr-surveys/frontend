@@ -4,7 +4,7 @@
  * variable so switching the weight var preserves each var's targets.
  */
 
-export const DEFAULT_OPTIONS = { counts: true, pct: true, significance: true };
+export const DEFAULT_OPTIONS = { pct: true, significance: true };
 
 /** Pick sensible starting variables from a freshly loaded catalogue. */
 export function initialConfig(catalogue) {

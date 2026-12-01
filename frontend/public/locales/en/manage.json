@@ -400,7 +400,6 @@
     "weight": "Weight",
     "weight_none": "None",
     "multi_tag": "(multi)",
-    "counts": "Counts",
     "column_pct": "Column %",
     "significance": "Significance (95%)",
     "export_csv": "Export CSV",

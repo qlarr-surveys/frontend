@@ -112,14 +112,6 @@ export default function CrosstabControls({
           <label className={styles.check}>
             <input
               type="checkbox"
-              checked={config.options.counts}
-              onChange={toggle('counts')}
-            />
-            {t('crosstabs.counts', 'Counts')}
-          </label>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
               checked={config.options.pct}
               onChange={toggle('pct')}
             />

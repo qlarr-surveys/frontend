@@ -1,6 +1,5 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
 import { NAMESPACES } from '~/hooks/useNamespaceLoader';
@@ -61,9 +60,10 @@ function CrosstabsSurvey() {
   const [computeError, setComputeError] = useState(null);
   const computeSeq = useRef(0);
   const debounceRef = useRef(null);
-  // The editor's numbering ("Q5"), when the design is loaded (survey admins).
-  const codeIndex = useSelector((state) => state.designState?.index);
-  const codeOf = (id) => codeIndex?.[id];
+  // The editor's numbering ("Q5"). Row variables are a superset of the
+  // columns, so every id is found there.
+  const codeOf = (id) =>
+    catalogue?.rowVariables.find((v) => v.id === id)?.displayCode;
   // Labels are isolated so a Latin question title keeps its own order inside
   // an Arabic line (and the reverse), even where only plain text can go: the
   // native select's options, a tooltip, a sentence.
@@ -283,10 +283,6 @@ function CrosstabsSurvey() {
           {t('crosstabs.setup')}
         </h3>
         <div className={styles.railBody}>
-          <button type="button" className={styles.btn} onClick={handleNewPlan}>
-            <Plus size={16} aria-hidden="true" />
-            {t('crosstabs.new_plan', 'New tab plan')}
-          </button>
           <CrosstabControls
             catalogue={catalogue}
             config={config}
@@ -304,6 +300,10 @@ function CrosstabsSurvey() {
               />
             }
           />
+          <button type="button" className={styles.btn} onClick={handleNewPlan}>
+            <Plus size={16} aria-hidden="true" />
+            {t('crosstabs.new_plan', 'New tab plan')}
+          </button>
         </div>
         <TabPlansPanel
           plans={plans}

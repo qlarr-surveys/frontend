@@ -438,7 +438,6 @@
     "weight": "Gewichtung",
     "weight_none": "Keine",
     "multi_tag": "(Mehrfach)",
-    "counts": "Anzahl",
     "column_pct": "Spalten-%",
     "significance": "Signifikanz (95 %)",
     "export_csv": "CSV exportieren",
