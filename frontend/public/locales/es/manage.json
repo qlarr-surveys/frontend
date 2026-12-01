@@ -264,7 +264,7 @@
     "autocomplete_malformed_input": "Entrada Malformada: El archivo debe ser un array JSON que contenga solo cadenas de texto",
     "hierarchical_autocomplete_malformed_input": "Entrada no válida: el CSV debe tener una columna por nivel y por idioma (encabezados como «Country (en)»); el grupo de idioma de cada fila debe estar completamente lleno o vacío, con rutas únicas por idioma",
     "max_upload_size_exceeded": "El tamaño del archivo excede el límite máximo de carga.",
-    "size_limit_exceeded": "Los archivos en masa exceden 200MB. Por favor, reduce el rango o filtra por respuestas completas/incompletas.",
+    "size_limit_exceeded": "Los archivos en masa exceden 500MB. Por favor, reduce el rango o filtra por respuestas completas/incompletas.",
     "expired_confirmation_token": "Token de Confirmación Expirado, Por favor Regístrate Una Vez Más",
     "expired_reset_token": "Token de Confirmación Expirado, Por favor Haz Clic en Olvidé mi Contraseña Una Vez Más",
     "invalid_survey_dates": "La Fecha de Inicio debe ser anterior a la fecha de finalización",
