@@ -131,12 +131,11 @@ function ResponsesSurvey() {
             />
           ) : id === "analytics" ? (
             <AnalyticsSurvey />
+          ) : id === "calculations" ? (
+            <CalculationsSurvey onDirtyChange={onCalculationsDirtyChange} />
           ) : (
             <div className={styles.pane}>
               {id === "crosstabs" && <CrosstabsSurvey />}
-              {id === "calculations" && (
-                <CalculationsSurvey onDirtyChange={onCalculationsDirtyChange} />
-              )}
             </div>
           )}
         </div>
